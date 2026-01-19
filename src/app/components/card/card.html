@@ -10,6 +10,7 @@
       <span class="badge" [class.badge-success]="character.status === 'Alive'" [class.badge-error]="character.status === 'Dead'" [class.badge-warning]="character.status === 'unknown'">
         {{ character.status }}
       </span>
+      <app-button [btnTxt]="btnTxt" (like)="onLike()"></app-button>
     </div>
   </div>
 </div>
