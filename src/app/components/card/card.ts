@@ -10,8 +10,9 @@ import { Button } from "../button/button";
 })
 export class Card {
   character = characters[0]; // Premier personnage (Rick Sanchez)
-  btnTxt : string = "dislike";
+  btnTxt : string = "like";
+  likeCount : number = 0;
   onLike() {
-    this.btnTxt = this.btnTxt === "like" ? "dislike" : "like";
+    this.likeCount++;
   }
 }
