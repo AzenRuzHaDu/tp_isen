@@ -1,5 +1,4 @@
-import { Component } from '@angular/core';
-import characters from '../../../assets/data/characters.json';
+import { Component, Input } from '@angular/core';
 import { Button } from "../button/button";
 
 @Component({
@@ -9,7 +8,7 @@ import { Button } from "../button/button";
   styleUrl: './card.css',
 })
 export class Card {
-  character = characters[0]; // Premier personnage (Rick Sanchez)
+  @Input() character: any;
   btnTxt : string = "like";
   likeCount : number = 0;
   onLike() {
