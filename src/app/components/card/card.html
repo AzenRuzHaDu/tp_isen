@@ -7,6 +7,10 @@
       <div>
         <h2 class="card-title">{{ character.name }}</h2>
         <p>{{ character.species }}</p>
+<!--
+# Exercice : Créer une variable boolean `isPremiumUser` dans le composant Card.
+Utiliser *ngIf pour afficher la localisation uniquement si l'utilisateur est payant.
+-->
         <p class="text-sm text-gray-500">{{ character.location.name }}</p>
       </div>
 <!--
@@ -29,6 +33,21 @@ Procédez par étapes :
 
     </section>
     <div class="card-actions flex flex-col items-end">
+<!--
+# Exercice : Remplacer les bindings [class.X] par [ngClass]
+
+## Étapes :
+1. Importer `CommonModule` depuis '@angular/common' dans card.ts
+2. Ajouter `CommonModule` au tableau `imports` du composant
+3. Remplacer les trois [class.badge-X] par un seul [ngClass] avec un objet :
+   ```
+   [ngClass]="{
+     'badge-success': character.status === 'Alive',
+     'badge-error': character.status === 'Dead',
+     'badge-warning': character.status === 'unknown'
+   }"
+   ```
+-->
       <span class="badge" [class.badge-success]="character.status === 'Alive'"
         [class.badge-error]="character.status === 'Dead'" [class.badge-warning]="character.status === 'unknown'">
         {{ character.status }}
