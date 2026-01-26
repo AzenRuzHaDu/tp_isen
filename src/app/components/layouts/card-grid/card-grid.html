@@ -1,3 +1,37 @@
+<!--
+# Exercice : Créer une grille responsive de cartes avec *ngFor
+
+Objectif : Afficher une carte pour chaque personnage de la liste characters.json
+
+## Étapes :
+
+### 1. Modifier le composant Card (card.ts)
+   - Importer `Input` depuis '@angular/core'
+   - Supprimer l'import de characters.json
+   - Remplacer `character = characters[0]` par `@Input() character: any;`
+
+### 2. Modifier le composant CardGrid (card-grid.ts)
+   - Importer `CommonModule` depuis '@angular/common' (nécessaire pour *ngFor)
+   - Importer le composant `Card`
+   - Importer les données : `import characters from '../../../../assets/data/characters.json';`
+   - Ajouter `CommonModule` et `Card` dans le tableau `imports`
+   - Créer la propriété : `characters = characters;`
+
+### 3. Modifier le template CardGrid (card-grid.html)
+   - Utiliser *ngFor pour boucler sur les personnages :
+     `<app-card *ngFor="let character of characters" [character]="character"></app-card>`
+
+### 4. (Bonus) Utiliser la nouvelle syntaxe @for (Angular 17+)
+   - Remplacer *ngFor par la syntaxe @for :
+   - Note : avec @for, pas besoin d'importer CommonModule
+
+## Résultat attendu :
+- 1 colonne sur mobile
+- 2 colonnes à partir de 768px (md)
+- 3 colonnes à partir de 1024px (lg)
+- 4 colonnes à partir de 1280px (xl)
+-->
+
 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 p-6">
-  <app-card *ngFor="let character of characters" [character]="character"></app-card>
+  <p>card-grid works!</p>
 </div>
