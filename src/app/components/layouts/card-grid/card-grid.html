@@ -33,14 +33,14 @@ Objectif : Afficher une carte pour chaque personnage de la liste characters.json
 -->
 
 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 p-6">
-  @for (character of characters; track character) {
+  @for (character of characters; track character.id) {
     <app-card [isPremiumUser]="isPremiumUser" [character]="character">
       <!-- Contenu projeté via ng-content -->
       <div card-actions class="dropdown dropdown-end">
         <div tabindex="0" role="button" class="btn btn-sm btn-ghost">⋮</div>
         <ul tabindex="-1" class="dropdown-content menu bg-base-100 rounded-box z-10 w-40 p-2 shadow">
           <li><a>Voir détails</a></li>
-          <li><a>Favoris</a></li>
+          <li><a (click)="addToFavorites(character)">Favoris</a></li>
           <li><a>Partager</a></li>
         </ul>
       </div>

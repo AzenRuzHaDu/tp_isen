@@ -1,7 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 
 import { Card } from "../../card/card";
 import characters from '../../../../assets/data/characters.json';
+import { FavoritesService } from '../../../services/favorites';
+import { Character } from '../../../models/character.interface';
 
 
 @Component({
@@ -12,9 +14,14 @@ import characters from '../../../../assets/data/characters.json';
 })
 export class CardGrid {
 
-isPremiumUser : boolean = false; 
+  isPremiumUser: boolean = false;
+  characters: Character[] = characters as Character[];
 
-characters : any = characters
+  // Injection du service
+  favoritesService = inject(FavoritesService);
 
+  addToFavorites(character: Character): void {
+    this.favoritesService.add(character);
+  }
 }
 
