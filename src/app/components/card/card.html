@@ -12,7 +12,7 @@
         Utiliser *ngIf pour afficher la localisation uniquement si l'utilisateur est payant.
         -->
         @if (isPremiumUser) {
-          <p class="text-sm text-gray-500">{{ character.location.name }}</p>
+        <p class="text-sm text-gray-500">{{ character.location.name }}</p>
         }
       </div>
       <!--
@@ -27,11 +27,11 @@
       5. Dans le composant "card", remplacez la div "stats" par le nouveau composant "like-stats", en lui passant le nombre de likes.
       -->
 
-      <app-likestat [likeCount]="likeCount" ></app-likestat>
+      <app-likestat [likeCount]="likeCount"></app-likestat>
 
 
     </section>
-    <div class="card-actions flex flex-col items-end">
+    <div class="card-actions flex flex-row justify-between items-center">
       <!--
       # Exercice : Remplacer les bindings [class.X] par [ngClass]
 
@@ -47,12 +47,15 @@
    }"
       ```
       -->
-      <span class="badge" [class.badge-success]="character.status === 'Alive'"
-        [class.badge-error]="character.status === 'Dead'" [class.badge-warning]="character.status === 'unknown'">
-        {{ character.status | uppercase }}
-      </span>
-      <app-button [btnTxt]="btnTxt" (like)="onLike()"></app-button>
-      <ng-content select="[fab]"/>
+      <!-- ng-content : slot pour projeter du contenu depuis le parent -->
+      <div class="flex items-center gap-2">
+        <span class="badge" [class.badge-success]="character.status === 'Alive'"
+          [class.badge-error]="character.status === 'Dead'" [class.badge-warning]="character.status === 'unknown'">
+          {{ character.status | uppercase }}
+        </span>
+        <app-button [btnTxt]="btnTxt" (like)="onLike()"></app-button>
+      </div>
+      <ng-content select="[card-actions]" />
     </div>
   </div>
 </div>
