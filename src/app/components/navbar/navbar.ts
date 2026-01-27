@@ -8,9 +8,5 @@ import { NavbarLink } from '../navbar-link/navbar-link';
   templateUrl: './navbar.html',
 })
 export class Navbar {
-  navLinks = [
-    { label: 'Home', link: '/' },
-    { label: 'Episodes', link: '/episodes' },
-    { label: 'Favorites' },
-  ];
+ 
 }

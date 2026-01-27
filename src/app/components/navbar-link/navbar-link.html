@@ -1,13 +1,4 @@
-@for (item of links; track item.label) {
-  <li>
-    @if (item.link) {
-      <a [routerLink]="item.link" routerLinkActive="active">{{ item.label }}</a>
-    } @else {
-      <a>{{ item.label }}</a>
-    }
-  </li>
-}
-<li>
-      <a [routerLink]="" routerLinkActive="active">{{ item.label }}</a>
-  
-  </li>
+
+      <li><a routerLink="/" routerLinkActive="active">Home</a></li>
+      <li><a routerLink="/episodes" routerLinkActive="active">Episodes</a></li>
+      <li><a>Favorites</a></li>

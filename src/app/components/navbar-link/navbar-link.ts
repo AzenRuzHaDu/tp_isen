@@ -13,5 +13,5 @@ export interface NavbarLinkItem {
   styles: [':host { display: contents; }'],
 })
 export class NavbarLink {
-  @Input() links: NavbarLinkItem[] = [];
+  
 }
