@@ -40,9 +40,19 @@ Dans CardGrid (card-grid.ts) : remplacer l'import du JSON par l'injection du ser
 
 ### Étape 4 : Injecter le service dans CardGrid
 - Utiliser inject() pour injecter le service
-- Appeler la méthode getAll() pour récupérer les données
 
-### Étape 5 : Vérifier que l'application fonctionne
+### Étape 5 : Charger les données dans ngOnInit
+- Implémenter l'interface OnInit
+- Créer la méthode ngOnInit()
+- Appeler la méthode getAll() du service dans ngOnInit()
+- Assigner le résultat à la propriété characters
+
+Pourquoi ngOnInit ?
+- Le constructeur sert uniquement à l'injection de dépendances
+- ngOnInit est le bon endroit pour la logique d'initialisation
+- Prépare au passage vers les appels HTTP (Observable)
+
+### Étape 6 : Vérifier que l'application fonctionne
 - Les cartes doivent s'afficher comme avant
 - Le composant CardGrid ne doit plus importer le JSON directement
 */
