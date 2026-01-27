@@ -49,8 +49,11 @@
       -->
       <!-- ng-content : slot pour projeter du contenu depuis le parent -->
       <div class="flex items-center gap-2">
-        <span class="badge" [class.badge-success]="character.status === 'Alive'"
-          [class.badge-error]="character.status === 'Dead'" [class.badge-warning]="character.status === 'unknown'">
+        <span class="badge" [ngClass]="{
+          'badge-success': character.status === 'Alive',
+          'badge-error': character.status === 'Dead',
+          'badge-warning': character.status === 'unknown'
+        }">
           {{ character.status | uppercase }}
         </span>
         <app-button [btnTxt]="btnTxt" (like)="onLike()"></app-button>

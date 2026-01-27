@@ -1,13 +1,13 @@
 import { Component, Input } from '@angular/core';
 import { Button } from "../button/button";
 import { Likestat } from "../likestat/likestat";
-import { UpperCasePipe } from '@angular/common';
+import { CommonModule, UpperCasePipe } from '@angular/common';
 import { Character } from '../../models/character.interface';
 
 
 @Component({
   selector: 'app-card',
-  imports: [Button, Likestat, UpperCasePipe],
+  imports: [CommonModule, Button, Likestat, UpperCasePipe],
   templateUrl: './card.html',
   styleUrl: './card.css',
 })
